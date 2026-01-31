@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core palette */
+    --background: 45 47% 96%;
+    --foreground: 165 75% 15%;
+
+    --card: 45 47% 98%;
+    --card-foreground: 165 75% 15%;
+
+    --popover: 45 47% 98%;
+    --popover-foreground: 165 75% 15%;
+
+    --primary: 24 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 35 25% 80%;
+    --secondary-foreground: 165 75% 15%;
+
+    --muted: 35 20% 92%;
+    --muted-foreground: 165 30% 40%;
+
+    --accent: 163 75% 19%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 163 75% 19%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 45 93% 47%;
+    --warning-foreground: 165 75% 15%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 35 25% 80%;
+    --input: 35 25% 85%;
+    --ring: 24 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-background: 45 47% 98%;
+    --sidebar-foreground: 165 75% 15%;
+    --sidebar-primary: 24 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 163 75% 19%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 35 25% 85%;
+    --sidebar-ring: 24 100% 50%;
+    --sidebar-muted: 35 20% 92%;
+  }
+
+  .dark {
+    --background: 165 30% 8%;
+    --foreground: 45 47% 96%;
+
+    --card: 165 30% 10%;
+    --card-foreground: 45 47% 96%;
+
+    --popover: 165 30% 10%;
+    --popover-foreground: 45 47% 96%;
+
+    --primary: 24 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 165 25% 20%;
+    --secondary-foreground: 45 47% 96%;
+
+    --muted: 165 25% 15%;
+    --muted-foreground: 45 30% 70%;
+
+    --accent: 163 75% 30%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 163 75% 30%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 45 93% 47%;
+    --warning-foreground: 165 75% 15%;
+
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 165 25% 20%;
+    --input: 165 25% 20%;
+    --ring: 24 100% 50%;
+
+    --sidebar-background: 165 30% 10%;
+    --sidebar-foreground: 45 47% 96%;
+    --sidebar-primary: 24 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 163 75% 30%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 165 25% 20%;
+    --sidebar-ring: 24 100% 50%;
+    --sidebar-muted: 165 25% 15%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .wizard-step-active {
+    @apply bg-primary text-primary-foreground shadow-lg shadow-primary/25;
+  }
+
+  .wizard-step-completed {
+    @apply bg-accent text-accent-foreground;
+  }
+
+  .wizard-step-pending {
+    @apply bg-muted text-muted-foreground;
+  }
+
+  .status-badge-valid {
+    @apply bg-success/10 text-success border-success/20;
+  }
+
+  .status-badge-warning {
+    @apply bg-warning/10 text-warning-foreground border-warning/30;
+  }
+
+  .status-badge-error {
+    @apply bg-destructive/10 text-destructive border-destructive/20;
+  }
+
+  .card-elevated {
+    @apply bg-card rounded-xl border border-border shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+
+  .input-field {
+    @apply bg-background border border-input rounded-lg px-4 py-2.5 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground font-medium rounded-lg px-6 py-2.5 hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shadow-sm hover:shadow-md;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground font-medium rounded-lg px-6 py-2.5 hover:bg-secondary/80 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200;
+  }
+
+  .btn-ghost {
+    @apply text-foreground font-medium rounded-lg px-6 py-2.5 hover:bg-muted focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-accent-foreground font-medium rounded-lg px-6 py-2.5 hover:bg-accent/90 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shadow-sm hover:shadow-md;
+  }
+
+  .table-row-hover {
+    @apply hover:bg-muted/50 transition-colors duration-150;
+  }
+
+  .skeleton-shimmer {
+    @apply animate-pulse bg-muted rounded;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 3px;
+  }
+}
+.macondo-regular {
+  font-family: "Macondo", cursive;
+  font-weight: 400;
+  font-style: normal;
+}

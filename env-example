@@ -1,0 +1,14 @@
+
+delete -example 
+make .env from this 
+# API Base URL - Backend server address
+#VITE_API_BASE_URL=http://localhost:3000/api
+VITE_API_BASE_URL= ************************************
+
+
+
+# Debug mode (optional)
+VITE_DEBUG=true
+
+# App name
+VITE_APP_NAME=ShipLabels
